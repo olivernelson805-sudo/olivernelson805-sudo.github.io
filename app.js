@@ -7,7 +7,9 @@ let pictures = [], chosenFile = null, puzzle = null, selected = 0, undo = [], au
 function status(element, text, error = false) { element.textContent = text; element.classList.toggle("error", error); }
 function toast(text) { const el = $("#toast"); el.textContent = text; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2300); }
 async function jsonRequest(url, options) {
-  const response = await fetch(url, options);
+  let response;
+  try { response = await fetch(url, options); }
+  catch { throw new Error("Couldn’t connect to the shared gallery. The Netlify server may need its latest update deployed."); }
   let result = {}; try { result = await response.json(); } catch {}
   if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
   return result;
@@ -109,7 +111,24 @@ function render(){if(!puzzle)return;const cellSize=18,canvas=$("#board"),ctx=can
   const regions=new Set(puzzle.cells.map(c=>c.region)),percent=regions.size?Math.round(puzzle.completed.size/regions.size*100):100;$("#progress-text").textContent=`${percent}%`;$("#progress-fill").style.width=`${percent}%`;localStorage.setItem(`color-by-red-progress:${puzzle.id}`,JSON.stringify([...puzzle.completed]));drawPalette();if(percent===100&&!celebrated)celebrate();
 }
 function drawPalette(){const el=$("#palette");el.replaceChildren();for(const color of puzzle.palette){const count=remaining(color.id),button=document.createElement("button");button.className=`palette-item${selected===color.id?" active":""}`;button.disabled=!count;button.setAttribute("aria-label",`Color ${color.id+1}, ${count} spaces left`);button.innerHTML=`<span class="palette-swatch" style="background:rgb(${color.rgb.join(" ")})">${color.id+1}</span><b>${color.id+1}</b><small>${count}</small>`;button.onclick=()=>{selected=color.id;hint=-1;$("#selected-label").textContent=`Color ${selected+1}`;render();};el.append(button);}$("#selected-label").textContent=`Color ${selected+1}`;}
-$("#board").addEventListener("pointerup",event=>{if(!puzzle)return;const rect=event.currentTarget.getBoundingClientRect(),x=Math.floor((event.clientX-rect.left)/rect.width*puzzle.width),y=Math.floor((event.clientY-rect.top)/rect.height*puzzle.height);if(x<0||y<0||x>=puzzle.width||y>=puzzle.height)return;const cell=puzzle.cells[y*puzzle.width+x];try{audio.currentTime=0;audio.play().catch(()=>{});}catch{}if(!cell||puzzle.completed.has(cell.region)||cell.color!==selected)return;undo.push(new Set(puzzle.completed));puzzle.completed.add(cell.region);hint=-1;render();if(autoNext&&!remaining(selected)){const next=puzzle.palette.find(c=>remaining(c.id)>0);if(next)selected=next.id;render();}});
+function cellAtPointer(canvas,event){
+  const rect=canvas.getBoundingClientRect(),style=getComputedStyle(canvas),scaleX=rect.width/canvas.offsetWidth,scaleY=rect.height/canvas.offsetHeight;
+  const left=rect.left+(parseFloat(style.borderLeftWidth)||0)*scaleX,top=rect.top+(parseFloat(style.borderTopWidth)||0)*scaleY;
+  const width=canvas.clientWidth*scaleX,height=canvas.clientHeight*scaleY,fit=Math.min(width/canvas.width,height/canvas.height);
+  const drawnWidth=canvas.width*fit,drawnHeight=canvas.height*fit,drawLeft=left+(width-drawnWidth)/2,drawTop=top+(height-drawnHeight)/2;
+  const x=Math.floor((event.clientX-drawLeft)/drawnWidth*puzzle.width),y=Math.floor((event.clientY-drawTop)/drawnHeight*puzzle.height);
+  return x>=0&&y>=0&&x<puzzle.width&&y<puzzle.height?puzzle.cells[y*puzzle.width+x]:null;
+}
+function paintAtPointer(event){
+  if(!puzzle||!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+  const cell=cellAtPointer(event.currentTarget,event);if(!cell)return;
+  if(puzzle.completed.has(cell.region))return;
+  if(cell.color!==selected){$("#game-message").textContent=`That square needs color ${cell.color+1}.`;return;}
+  try{audio.currentTime=0;audio.play().catch(()=>{});}catch{}
+  undo.push(new Set(puzzle.completed));puzzle.completed.add(cell.region);hint=-1;$("#game-message").textContent="Nice! That area is filled.";render();
+  if(autoNext&&!remaining(selected)){const next=puzzle.palette.find(c=>remaining(c.id)>0);if(next)selected=next.id;render();}
+}
+$("#board").addEventListener("pointerdown",paintAtPointer);
 $("#undo-button").onclick=()=>{const previous=undo.pop();if(!previous)return toast("Nothing to undo yet.");puzzle.completed=previous;celebrated=false;render();};
 $("#hint-button").onclick=()=>{const cell=puzzle?.cells.find(c=>c.color===selected&&!puzzle.completed.has(c.region));if(!cell)return toast("That color is all done!");hint=cell.region;render();setTimeout(()=>{hint=-1;render();},1500);};
 $("#auto-button").onclick=event=>{autoNext=!autoNext;event.currentTarget.classList.toggle("selected",autoNext);event.currentTarget.textContent=autoNext?"Auto next ✓":"Auto next";};

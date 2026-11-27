@@ -111,7 +111,7 @@ footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .progress-track { height: 6px; background: #ddd4c6; border-radius: 10px; overflow: hidden; }
 .progress-track span { display: block; width: 0; height: 100%; background: var(--red); transition: width .25s; }
 .board-wrap { flex: 1; min-height: 240px; display: grid; place-items: center; touch-action: manipulation; }
-.board-wrap canvas { width: min(75vh, 100%, 700px); max-height: calc(100dvh - 245px); aspect-ratio: 1; object-fit: contain; background: #fff; border: 3px solid #211f1c; border-radius: 5px; box-shadow: 5px 5px 0 #171615; image-rendering: pixelated; touch-action: manipulation; }
+.board-wrap canvas { display: block; width: auto; height: auto; max-width: min(75vh, 100%, 700px); max-height: calc(100dvh - 245px); background: #fff; border: 3px solid #211f1c; border-radius: 5px; box-shadow: 5px 5px 0 #171615; image-rendering: pixelated; touch-action: manipulation; }
 .palette-head { display: flex; align-items: center; justify-content: space-between; }
 .palette-head > div:first-child { display: flex; flex-direction: column; gap: 3px; }
 .palette-head strong { font: 500 13px var(--mono); }
@@ -162,7 +162,7 @@ footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
   .picture-image { height: 135px; }
   .picture-meta { flex-direction: column; gap: 3px; }
   .game-shell { padding-left: 13px; padding-right: 13px; gap: 10px; }
-  .board-wrap canvas { width: min(71vh, 100%); max-height: calc(100dvh - 255px); }
+  .board-wrap canvas { max-width: min(71vh, 100%); max-height: calc(100dvh - 255px); }
   .game-actions { gap: 6px; }
   .action-button { padding: 8px 11px; font-size: 11px; }
   footer { gap: 12px; font-size: 11px; }
