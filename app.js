@@ -114,13 +114,12 @@ function drawPalette(){const el=$("#palette");el.replaceChildren();for(const col
 function cellAtPointer(canvas,event){
   const rect=canvas.getBoundingClientRect(),style=getComputedStyle(canvas),scaleX=rect.width/canvas.offsetWidth,scaleY=rect.height/canvas.offsetHeight;
   const left=rect.left+(parseFloat(style.borderLeftWidth)||0)*scaleX,top=rect.top+(parseFloat(style.borderTopWidth)||0)*scaleY;
-  const width=canvas.clientWidth*scaleX,height=canvas.clientHeight*scaleY,fit=Math.min(width/canvas.width,height/canvas.height);
-  const drawnWidth=canvas.width*fit,drawnHeight=canvas.height*fit,drawLeft=left+(width-drawnWidth)/2,drawTop=top+(height-drawnHeight)/2;
-  const x=Math.floor((event.clientX-drawLeft)/drawnWidth*puzzle.width),y=Math.floor((event.clientY-drawTop)/drawnHeight*puzzle.height);
+  const width=canvas.clientWidth*scaleX,height=canvas.clientHeight*scaleY;
+  const x=Math.floor((event.clientX-left)/width*puzzle.width),y=Math.floor((event.clientY-top)/height*puzzle.height);
   return x>=0&&y>=0&&x<puzzle.width&&y<puzzle.height?puzzle.cells[y*puzzle.width+x]:null;
 }
 function paintAtPointer(event){
-  if(!puzzle||(event.pointerType==="mouse"&&event.button!==0))return;
+  if(!puzzle||(event.button!==undefined&&event.button!==0))return;
   const cell=cellAtPointer(event.currentTarget,event);if(!cell)return;
   if(puzzle.completed.has(cell.region))return;
   if(cell.color!==selected){$("#game-message").textContent=`That square needs color ${cell.color+1}.`;return;}
@@ -128,7 +127,6 @@ function paintAtPointer(event){
   undo.push(new Set(puzzle.completed));puzzle.completed.add(cell.region);hint=-1;$("#game-message").textContent="Nice! That area is filled.";render();
   if(autoNext&&!remaining(selected)){const next=puzzle.palette.find(c=>remaining(c.id)>0);if(next)selected=next.id;render();}
 }
-$("#board").addEventListener("pointerup",paintAtPointer);
 $("#board").addEventListener("click",paintAtPointer);
 $("#undo-button").onclick=()=>{const previous=undo.pop();if(!previous)return toast("Nothing to undo yet.");puzzle.completed=previous;celebrated=false;render();};
 $("#hint-button").onclick=()=>{const cell=puzzle?.cells.find(c=>c.color===selected&&!puzzle.completed.has(c.region));if(!cell)return toast("That color is all done!");hint=cell.region;render();setTimeout(()=>{hint=-1;render();},1500);};

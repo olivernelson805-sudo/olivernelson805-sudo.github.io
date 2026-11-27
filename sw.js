@@ -1,4 +1,4 @@
-const CACHE_NAME = "color-by-red-pages-v4";
+const CACHE_NAME = "color-by-red-pages-v5";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/pixel-panda.svg", "./assets/color.mp3"];
 
 self.addEventListener("install", (event) => {
