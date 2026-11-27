@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="Turn pictures into pixel coloring puzzles and share them with friends.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Color by Red">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Color by Red — Pixel Coloring</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Color by Red home"><img src="./assets/icon-192.png" alt=""><span>COLOR BY RED</span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-button active" data-view="home">Discover</button>
+      <button class="nav-button" data-scroll="create">Make a puzzle</button>
+    </nav>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> A SHARED PIXEL PLAYGROUND</p>
+        <h1>Pick a picture.<br><em>Make it yours.</em></h1>
+        <p class="hero-text">Turn any picture into a number-by-number pixel puzzle. Color a little, relax a lot.</p>
+        <button class="button button-red" data-scroll="create">Make a puzzle <span aria-hidden="true">↓</span></button>
+        <p class="hero-note">Your picture is converted right here on your device.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Color by Red pixel cookie-cutter mascot"><span class="mascot-kicker">THE PIXEL MASCOT</span><img class="hero-artwork" src="./assets/icon-512.png" alt=""><span class="art-stamp">COOKIE CUTTER<br>PIXEL CLUB</span><span class="pixel-star star-one">✦</span><span class="pixel-star star-two">✦</span></div>
+    </section>
+
+    <section class="create-section" id="create">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR TURN</p><h2>Make your own puzzle</h2></div>
+        <p>Pick a picture, give your pixels a name, and start coloring. Nothing gets shared unless you choose to upload it.</p>
+      </div>
+      <div class="create-card">
+        <div class="create-fields">
+          <label class="field-label" for="local-title">Name your pixels</label>
+          <input id="local-title" maxlength="60" placeholder="A name for your picture" autocomplete="off">
+          <label class="field-label" for="local-file">Choose a picture</label>
+          <label class="file-picker" for="local-file"><span class="file-symbol">＋</span><span><strong id="local-file-name">Choose from Photos or Files</strong><small>PNG, JPEG, or HEIC · converted on your device</small></span></label>
+          <input id="local-file" type="file" accept="image/*" hidden>
+          <label class="field-label slider-label" for="detail-slider">Pixel detail <output id="detail-value">40</output></label>
+          <input id="detail-slider" type="range" min="20" max="64" step="4" value="40">
+          <button id="make-puzzle" class="button button-dark" disabled>Make my puzzle <span aria-hidden="true">↗</span></button>
+          <p id="create-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+        <div class="create-preview"><span class="preview-label">PICTURE PREVIEW</span><div id="local-preview" class="preview-frame"><div class="preview-placeholder"><span class="mini-pixels">▦</span><span>Your picture<br>will appear here</span></div></div><p>Only the completed pixel puzzle is saved on this device.</p></div>
+      </div>
+    </section>
+
+    <section class="upload-section" id="share">
+      <div class="section-heading"><div><p class="eyebrow">SHARE WITH EVERYONE</p><h2>Upload to the gallery</h2></div><p>Shared pictures are public. Upload a PNG so other Color by Red players can find and color it.</p></div>
+      <form id="upload-form" class="upload-card">
+        <div class="upload-fields">
+          <label class="field-label" for="share-title">Name your pixels</label>
+          <input id="share-title" maxlength="60" placeholder="A name for your picture" required>
+          <label class="field-label" for="share-file">Choose a picture</label>
+          <input id="share-file" type="file" accept="image/png,.png" required>
+          <label class="consent"><input id="public-consent" type="checkbox" required><span>I have permission to share this picture publicly.</span></label>
+          <button id="upload-button" class="button button-dark" type="submit" disabled>Upload to the gallery <span aria-hidden="true">↗</span></button>
+          <p id="upload-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="upload-preview"><span class="preview-label">PREVIEW</span><div id="share-preview" class="preview-frame"><div class="preview-placeholder"><span class="mini-pixels">▦</span><span>Your picture<br>will appear here</span></div></div><p>Public uploads can be viewed by everyone.</p></aside>
+      </form>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading gallery-heading"><div><p class="eyebrow">MADE BY THE COMMUNITY</p><h2>Picture wall <span class="count-pill" id="picture-count">…</span></h2></div><div class="gallery-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a picture" aria-label="Find a picture"></label><button id="refresh-button" class="icon-button" aria-label="Refresh gallery" title="Refresh">↻</button></div></div>
+      <div id="gallery-grid" class="gallery-grid" aria-live="polite"><div class="loading-card"><span class="spinner"></span><p>Gathering the pixels…</p></div></div>
+      <div id="empty-state" class="empty-state" hidden><span>✳</span><h3>No pictures yet</h3><p>Upload the first PNG and start the community wall.</p></div>
+    </section>
+    <footer><span>Made for little moments of color.</span><a href="#home">Back to top ↑</a></footer>
+  </main>
+
+  <main id="game" class="game-shell" hidden>
+    <div class="game-top"><button id="back-button" class="round-button" aria-label="Back to discover">←</button><div class="game-title"><strong id="game-title">Your pixels</strong><span><span id="progress-text">0%</span> complete</span></div><button id="export-button" class="round-button" aria-label="Export pixel art">⇧</button></div>
+    <div class="progress-track"><span id="progress-fill"></span></div>
+    <div class="board-wrap"><canvas id="board" aria-label="Pixel coloring puzzle"></canvas></div>
+    <div class="palette-head"><div><strong id="selected-label">Choose a color</strong><small>Tap the matching numbered squares</small></div><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">＋</button></div></div>
+    <div id="palette" class="palette" aria-label="Color palette"></div>
+    <div class="game-actions"><button id="undo-button" class="action-button">↶ Undo</button><button id="hint-button" class="action-button">✦ Hint</button><button id="auto-button" class="action-button selected">Auto next ✓</button></div>
+    <p id="game-message" class="game-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <div id="celebration" class="celebration" hidden><div class="celebration-card"><span class="party-icon">✦</span><h2>Pixel party!</h2><p>Picture complete!</p><button id="celebration-done" class="button button-dark">Awesome!</button></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
+</body>
+</html>

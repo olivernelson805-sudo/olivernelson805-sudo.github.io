@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>13</integer>
+	<key>logs</key>
+	<dict>
+		<key>0DA1764E-DEF1-4F77-B7B2-671A7E3C1C4A</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>0DA1764E-DEF1-4F77-B7B2-671A7E3C1C4A.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>E</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>1</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>2</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>ColorBloom project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>ColorBloom</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>817442745.61889696</real>
+			<key>timeStoppedRecording</key>
+			<real>817442746.04042494</real>
+			<key>title</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>0DA1764E-DEF1-4F77-B7B2-671A7E3C1C4A</string>
+		</dict>
+		<key>23A4F339-4962-4A4E-BF29-081DEF1A9CE3</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>23A4F339-4962-4A4E-BF29-081DEF1A9CE3.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>ColorBloom project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>ColorBloom</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>817442739.73995996</real>
+			<key>timeStoppedRecording</key>
+			<real>817442739.97631204</real>
+			<key>title</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>23A4F339-4962-4A4E-BF29-081DEF1A9CE3</string>
+		</dict>
+		<key>427BDE69-2CEB-4D90-BA94-F374DB1E92E9</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>427BDE69-2CEB-4D90-BA94-F374DB1E92E9.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>ColorBloom project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>ColorBloom</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>817442729.68133402</real>
+			<key>timeStoppedRecording</key>
+			<real>817442730.26352096</real>
+			<key>title</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>427BDE69-2CEB-4D90-BA94-F374DB1E92E9</string>
+		</dict>
+		<key>7F1C986A-6A14-4176-A676-EC3B48163E52</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>7F1C986A-6A14-4176-A676-EC3B48163E52.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>E</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>6</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>ColorBloom project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>ColorBloom</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>817442751.48841906</real>
+			<key>timeStoppedRecording</key>
+			<real>817442793.620471</real>
+			<key>title</key>
+			<string>Building project ColorBloom with scheme ColorBloom and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>7F1C986A-6A14-4176-A676-EC3B48163E52</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
